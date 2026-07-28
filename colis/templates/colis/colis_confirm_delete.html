@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Supprimer colis{% endblock %}
+{% block page_title %}Supprimer un colis{% endblock %}
+
+{% block content %}
+<div class="card-panel" style="max-width:500px;">
+    <p>Wach mota2akad bghiti tmsse7 le colis <strong>{{ colis.reference }}</strong> ? L'action mat9darch trewe3 fiha.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Oui, supprimer</button>
+        <a href="{% url 'colis_list' %}" class="btn btn-outline-secondary">Annuler</a>
+    </form>
+</div>
+{% endblock %}

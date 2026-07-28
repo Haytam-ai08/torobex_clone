@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ colis.reference }}{% endblock %}
+{% block page_title %}Colis {{ colis.reference }}{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card-panel mb-3">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <h5 class="fw-bold mb-1">{{ colis.designation|default:"Colis" }}</h5>
+                    <span class="badge-statut badge-{{ colis.statut }}">{{ colis.get_statut_display }}</span>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'colis_update' colis.pk %}" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-pen"></i> Modifier</a>
+                    <a href="{% url 'bon_livraison_detail' colis.pk %}" class="btn btn-sm btn-primary-brand"><i class="fa-solid fa-file"></i> Bon de livraison</a>
+                </div>
+            </div>
+            <hr>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="stat-label">Référence</div>
+                    <div>{{ colis.reference }}</div>
+                </div>
+                <div class="col-md-6">
+                    <div class="stat-label">Ville</div>
+                    <div>{{ colis.ville }}</div>
+                </div>
+                <div class="col-md-6">
+                    <div class="stat-label">Montant</div>
+                    <div>{{ colis.montant }} DH</div>
+                </div>
+                <div class="col-md-6">
+                    <div class="stat-label">Frais de livraison</div>
+                    <div>{{ colis.frais_livraison }} DH</div>
+                </div>
+                <div class="col-md-6">
+                    <div class="stat-label">Net à payer</div>
+                    <div class="fw-bold">{{ colis.net_a_payer }} DH</div>
+                </div>
+                <div class="col-md-6">
+                    <div class="stat-label">Date de création</div>
+                    <div>{{ colis.date_creation|date:"d/m/Y H:i" }}</div>
+                </div>
+                {% if colis.notes %}
+                <div class="col-12">
+                    <div class="stat-label">Notes</div>
+                    <div>{{ colis.notes }}</div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card-panel">
+            <h6 class="fw-bold mb-3">Client</h6>
+            <div class="mb-2"><i class="fa-solid fa-user text-muted me-2"></i>{{ colis.client.nom }}</div>
+            <div class="mb-2"><i class="fa-solid fa-phone text-muted me-2"></i>{{ colis.client.telephone }}</div>
+            <div class="mb-2"><i class="fa-solid fa-location-dot text-muted me-2"></i>{{ colis.adresse_livraison|default:colis.client.adresse }}</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

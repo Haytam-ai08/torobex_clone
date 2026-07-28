@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Gestion des colis{% endblock %}
+{% block page_title %}Gestion des colis{% endblock %}
+
+{% block content %}
+<div class="card-panel mb-3">
+    <form method="get" class="row g-2 align-items-center">
+        <div class="col-md-5">
+            <input type="text" name="q" class="form-control" placeholder="Rechercher (référence, client, ville)..." value="{{ recherche }}">
+        </div>
+        <div class="col-md-3">
+            <select name="statut" class="form-select">
+                <option value="">Tous les statuts</option>
+                {% for value, label in statut_choices %}
+                <option value="{{ value }}" {% if statut_actuel == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary-brand w-100"><i class="fa-solid fa-filter"></i> Filtrer</button>
+        </div>
+        <div class="col-md-2 text-end">
+            <a href="{% url 'colis_create' %}" class="btn btn-outline-secondary w-100"><i class="fa-solid fa-plus"></i> Nouveau</a>
+        </div>
+    </form>
+</div>
+
+<div class="card-panel">
+    <div class="table-responsive">
+        <table class="table table-modern align-middle">
+            <thead>
+                <tr>
+                    <th>Référence</th>
+                    <th>Client</th>
+                    <th>Ville</th>
+                    <th>Montant</th>
+                    <th>Statut</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in page_obj %}
+                <tr>
+                    <td>{{ c.reference }}</td>
+                    <td>{{ c.client.nom }}</td>
+                    <td>{{ c.ville }}</td>
+                    <td>{{ c.montant }} DH</td>
+                    <td><span class="badge-statut badge-{{ c.statut }}">{{ c.get_statut_display }}</span></td>
+                    <td>{{ c.date_creation|date:"d/m/Y" }}</td>
+                    <td>
+                        <a href="{% url 'colis_detail' c.pk %}" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-eye"></i></a>
+                        <a href="{% url 'colis_update' c.pk %}" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-pen"></i></a>
+                        <a href="{% url 'colis_delete' c.pk %}" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="text-center text-muted py-4">Aucun colis trouvé.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if page_obj.has_other_pages %}
+    <nav class="mt-3">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&statut={{ statut_actuel }}&q={{ recherche }}">Précédent</a></li>
+            {% endif %}
+            <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+            {% if page_obj.has_next %}
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&statut={{ statut_actuel }}&q={{ recherche }}">Suivant</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

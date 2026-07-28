@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Bons de livraison{% endblock %}
+{% block page_title %}Bons de livraison{% endblock %}
+
+{% block content %}
+<div class="card-panel">
+    <div class="table-responsive">
+        <table class="table table-modern align-middle">
+            <thead>
+                <tr>
+                    <th>Référence</th>
+                    <th>Client</th>
+                    <th>Ville</th>
+                    <th>Statut</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in colis_list %}
+                <tr>
+                    <td>{{ c.reference }}</td>
+                    <td>{{ c.client.nom }}</td>
+                    <td>{{ c.ville }}</td>
+                    <td><span class="badge-statut badge-{{ c.statut }}">{{ c.get_statut_display }}</span></td>
+                    <td><a href="{% url 'bon_livraison_detail' c.pk %}" class="btn btn-sm btn-primary-brand"><i class="fa-solid fa-file"></i> Voir le bon</a></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center text-muted py-4">Aucun bon de livraison disponible.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

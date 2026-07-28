@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ titre }}{% endblock %}
+{% block page_title %}{{ titre }}{% endblock %}
+
+{% block content %}
+<div class="card-panel" style="max-width:800px;">
+    <form method="post">
+        {% csrf_token %}
+        <h6 class="fw-bold mb-3 text-muted">INFORMATIONS CLIENT</h6>
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <label class="form-label">{{ form.client_nom.label }}</label>
+                {{ form.client_nom }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">{{ form.client_telephone.label }}</label>
+                {{ form.client_telephone }}
+            </div>
+            <div class="col-12">
+                <label class="form-label">{{ form.client_adresse.label }}</label>
+                {{ form.client_adresse }}
+            </div>
+        </div>
+
+        <h6 class="fw-bold mb-3 text-muted">INFORMATIONS COLIS</h6>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">{{ form.designation.label }}</label>
+                {{ form.designation }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">{{ form.ville.label }}</label>
+                {{ form.ville }}
+            </div>
+            <div class="col-12">
+                <label class="form-label">{{ form.adresse_livraison.label }}</label>
+                {{ form.adresse_livraison }}
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">{{ form.montant.label }}</label>
+                {{ form.montant }}
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">{{ form.frais_livraison.label }}</label>
+                {{ form.frais_livraison }}
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">{{ form.statut.label }}</label>
+                {{ form.statut }}
+            </div>
+            <div class="col-12">
+                <label class="form-label">{{ form.notes.label }}</label>
+                {{ form.notes }}
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary-brand px-4"><i class="fa-solid fa-check"></i> Enregistrer</button>
+            <a href="{% url 'colis_list' %}" class="btn btn-outline-secondary px-4">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

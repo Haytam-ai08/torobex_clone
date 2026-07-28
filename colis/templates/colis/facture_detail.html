@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ facture.numero }}{% endblock %}
+{% block page_title %}Facture {{ facture.numero }}{% endblock %}
+
+{% block content %}
+<div class="card-panel" style="max-width:700px;margin:auto;">
+    <div class="d-flex justify-content-between mb-4">
+        <h4 class="fw-bold" style="color:#e6467a;">TOROBEX</h4>
+        <div class="text-end">
+            <div class="fw-bold">{{ facture.numero }}</div>
+            <div class="text-muted small">{{ facture.date_creation|date:"d/m/Y" }}</div>
+        </div>
+    </div>
+    <table class="table table-modern">
+        <thead><tr><th>Référence colis</th><th>Ville</th><th>Montant</th></tr></thead>
+        <tbody>
+            {% for c in facture.colis.all %}
+            <tr>
+                <td>{{ c.reference }}</td>
+                <td>{{ c.ville }}</td>
+                <td>{{ c.montant }} DH</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div class="text-end fw-bold fs-5">Total : {{ facture.montant_total }} DH</div>
+</div>
+{% endblock %}

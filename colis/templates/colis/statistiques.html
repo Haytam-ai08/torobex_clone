@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Statistiques{% endblock %}
+{% block page_title %}Statistiques{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="card-panel">
+            <h6 class="fw-bold mb-3">Répartition par statut</h6>
+            <canvas id="statutChart" height="220"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card-panel">
+            <h6 class="fw-bold mb-3">Top villes</h6>
+            <canvas id="villeChart" height="220"></canvas>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card-panel">
+            <h6 class="fw-bold mb-3">Colis créés — 7 derniers jours</h6>
+            <canvas id="evolutionChart" height="100"></canvas>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const statutData = {{ par_statut|safe }};
+const villeData = {{ par_ville|safe }};
+const labelsJours = {{ labels_jours|safe }};
+const valeursJours = {{ valeurs_jours|safe }};
+
+new Chart(document.getElementById('statutChart'), {
+    type: 'doughnut',
+    data: {
+        labels: statutData.map(d => d.statut),
+        datasets: [{
+            data: statutData.map(d => d.total),
+            backgroundColor: ['#e6467a', '#1565c0', '#5e35b1', '#1e7e34', '#b8860b', '#999']
+        }]
+    }
+});
+
+new Chart(document.getElementById('villeChart'), {
+    type: 'bar',
+    data: {
+        labels: villeData.map(d => d.ville),
+        datasets: [{
+            label: 'Colis',
+            data: villeData.map(d => d.total),
+            backgroundColor: '#e6467a'
+        }]
+    },
+    options: { plugins: { legend: { display: false } } }
+});
+
+new Chart(document.getElementById('evolutionChart'), {
+    type: 'line',
+    data: {
+        labels: labelsJours,
+        datasets: [{
+            label: 'Colis créés',
+            data: valeursJours,
+            borderColor: '#e6467a',
+            backgroundColor: 'rgba(230,70,122,0.1)',
+            fill: true,
+            tension: 0.35
+        }]
+    }
+});
+</script>
+{% endblock %}

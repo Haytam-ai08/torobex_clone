@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Torobex{% endblock %} — Gestion Colis</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+{% if user.is_authenticated %}
+<div class="app-wrapper">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon"><i class="fa-solid fa-truck-fast"></i></div>
+            <span>Torobex</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{% url 'dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                <i class="fa-solid fa-house"></i> Accueil
+            </a>
+            <a href="{% url 'statistiques' %}" class="nav-link {% if request.resolver_match.url_name == 'statistiques' %}active{% endif %}">
+                <i class="fa-solid fa-chart-pie"></i> Statistiques
+            </a>
+            <a href="{% url 'colis_create' %}" class="nav-link {% if request.resolver_match.url_name == 'colis_create' %}active{% endif %}">
+                <i class="fa-solid fa-circle-plus"></i> Nouveau Colis
+            </a>
+            <a href="{% url 'ramassage' %}" class="nav-link {% if request.resolver_match.url_name == 'ramassage' %}active{% endif %}">
+                <i class="fa-solid fa-truck"></i> Ramassage
+            </a>
+
+            <div class="nav-section-title">COLIS</div>
+            <a href="{% url 'colis_list' %}" class="nav-link {% if request.resolver_match.url_name == 'colis_list' %}active{% endif %}">
+                <i class="fa-solid fa-box"></i> Gestion des colis
+            </a>
+
+            <div class="nav-section-title">DOCUMENTS</div>
+            <a href="{% url 'bons_livraison_list' %}" class="nav-link {% if request.resolver_match.url_name == 'bons_livraison_list' %}active{% endif %}">
+                <i class="fa-solid fa-truck-ramp-box"></i> Bons de livraison
+            </a>
+            <a href="{% url 'bon_retour_list' %}" class="nav-link {% if request.resolver_match.url_name == 'bon_retour_list' %}active{% endif %}">
+                <i class="fa-solid fa-rotate-left"></i> Bon de retour
+            </a>
+            <a href="{% url 'factures_list' %}" class="nav-link {% if request.resolver_match.url_name == 'factures_list' %}active{% endif %}">
+                <i class="fa-solid fa-file-invoice"></i> Liste Factures
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="{% url 'logout' %}" class="nav-link">
+                <i class="fa-solid fa-right-from-bracket"></i> Déconnexion
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <header class="topbar">
+            <h1 class="page-title">{% block page_title %}Accueil{% endblock %}</h1>
+            <div class="topbar-user">
+                <span>Bienvenue, {{ user.first_name|default:user.username }}</span>
+                <div class="user-avatar">{{ user.username|first|upper }}</div>
+            </div>
+        </header>
+
+        <main class="content-body">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</div>
+{% else %}
+    {% block auth_content %}{% endblock %}
+{% endif %}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

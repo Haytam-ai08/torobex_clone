@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Liste Factures{% endblock %}
+{% block page_title %}Liste Factures{% endblock %}
+
+{% block content %}
+<div class="card-panel">
+    <div class="table-responsive">
+        <table class="table table-modern align-middle">
+            <thead>
+                <tr><th>Numéro</th><th>Montant total</th><th>Statut</th><th>Date</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for f in factures %}
+                <tr>
+                    <td>{{ f.numero }}</td>
+                    <td>{{ f.montant_total }} DH</td>
+                    <td>
+                        {% if f.payee %}
+                        <span class="badge-statut badge-livre">Payée</span>
+                        {% else %}
+                        <span class="badge-statut badge-en_attente">Non payée</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ f.date_creation|date:"d/m/Y" }}</td>
+                    <td><a href="{% url 'facture_detail' f.pk %}" class="btn btn-sm btn-outline-primary">Voir</a></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center text-muted py-4">Aucune facture pour le moment.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

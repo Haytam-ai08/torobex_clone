@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Bon de retour{% endblock %}
+{% block page_title %}Bon de retour{% endblock %}
+
+{% block content %}
+<div class="card-panel">
+    <div class="table-responsive">
+        <table class="table table-modern align-middle">
+            <thead>
+                <tr><th>Référence</th><th>Client</th><th>Ville</th><th>Montant</th><th>Date</th></tr>
+            </thead>
+            <tbody>
+                {% for c in colis_list %}
+                <tr>
+                    <td>{{ c.reference }}</td>
+                    <td>{{ c.client.nom }}</td>
+                    <td>{{ c.ville }}</td>
+                    <td>{{ c.montant }} DH</td>
+                    <td>{{ c.date_maj|date:"d/m/Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center text-muted py-4">Aucun colis retourné.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

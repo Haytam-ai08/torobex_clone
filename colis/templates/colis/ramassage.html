@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Ramassage{% endblock %}
+{% block page_title %}Ramassage{% endblock %}
+
+{% block content %}
+<div class="card-panel">
+    <p class="text-muted">Sélectionnez les colis en attente à ramasser puis validez.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="table-responsive">
+            <table class="table table-modern align-middle">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" id="checkAll"></th>
+                        <th>Référence</th>
+                        <th>Client</th>
+                        <th>Ville</th>
+                        <th>Montant</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in colis_list %}
+                    <tr>
+                        <td><input type="checkbox" name="colis_ids" value="{{ c.pk }}"></td>
+                        <td>{{ c.reference }}</td>
+                        <td>{{ c.client.nom }}</td>
+                        <td>{{ c.ville }}</td>
+                        <td>{{ c.montant }} DH</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="text-center text-muted py-4">Aucun colis en attente de ramassage.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% if colis_list %}
+        <button type="submit" class="btn btn-primary-brand mt-2"><i class="fa-solid fa-truck"></i> Marquer comme ramassé</button>
+        {% endif %}
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('checkAll').addEventListener('change', function() {
+    document.querySelectorAll('input[name="colis_ids"]').forEach(cb => cb.checked = this.checked);
+});
+</script>
+{% endblock %}
